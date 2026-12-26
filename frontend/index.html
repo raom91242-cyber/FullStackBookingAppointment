@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Appointment App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Booking Appointment App</h1>
+    <form class="container">
+        <label for="username">UserName :
+            <input type="text" id="username" name="username" required>
+        </label>
+        <label for="phno">Phone Number :
+            <input type="tel" id="phno" name="phno" required>
+        </label>
+        <label for="email">Email :
+            <input type="email" id="email" name="email" required>
+        </label>
+        <label for="Submit">
+            <button id="submit" type="submit">Submit</button>
+        </label>
+    </form>
+    <h2>Appointments</h2>
+    <ul id="user-list"></ul>
+    <p id="status" role="status"></p>
+</body>
+<script src="script.js"></script>
+
+</html>
