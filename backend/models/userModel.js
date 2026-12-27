@@ -9,12 +9,24 @@ const user = sequelize.define('user', {
     },
     Phone_Number: {
         type: DataTypes.STRING,
-        allowNull: false
+        allowNull: true
     },
     Email: {
         type: DataTypes.STRING,
         allowNull: false,
         unique: true
+    },
+    name: {
+        type: DataTypes.VIRTUAL,
+        get() {
+            return this.getDataValue('UserName');
+        }
+    },
+    email: {
+        type: DataTypes.VIRTUAL,
+        get() {
+            return this.getDataValue('Email');
+        }
     }
 })
 

@@ -2,7 +2,11 @@ const User = require('../models/userModel');
 
 const addUser = async (req, res) => {
     try {
-        const user = await User.create(req.body);
+        const user = await User.create({
+            UserName: req.body.UserName || req.body.name,
+            Phone_Number: req.body.Phone_Number || req.body.phoneNumber || '',
+            Email: req.body.Email || req.body.email
+        });
 
         res.status(201).json({
             message: `User is created successfully by ${user.UserName}`,
@@ -53,7 +57,11 @@ const updateUser = async (req, res) => {
             return res.status(404).json({ message: "User not found" });
         }
 
-        await user.update(req.body);
+        await user.update({
+            ...(req.body.UserName || req.body.name ? { UserName: req.body.UserName || req.body.name } : {}),
+            ...(req.body.Phone_Number || req.body.phoneNumber ? { Phone_Number: req.body.Phone_Number || req.body.phoneNumber } : {}),
+            ...(req.body.Email || req.body.email ? { Email: req.body.Email || req.body.email } : {})
+        });
         return res.status(200).json({
             message: 'User updated successfully',
             user
